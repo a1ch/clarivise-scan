@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "Clarivise Scan",
   "version": "1.2",
-  "description": "AI-powered phishing and spam detection for Microsoft 365. Scan any email on demand with one click - get an instant plain-English verdict, risk score, and actionable advice to keep your inbox safe.",
+  "description": "AI phishing and spam detection for Outlook on the web. Scan any email with one click for a plain-English verdict and risk score.",
   "permissions": [
     "storage"
   ],
