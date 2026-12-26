@@ -1,6 +1,6 @@
 # Privacy Policy — Outlook Email Evaluator
 
-**Last updated: March 27, 2026**
+**Last updated: December 26, 2026**
 
 ## Overview
 
@@ -84,9 +84,8 @@ The following are stored locally in your browser using Chrome's `chrome.storage.
 
 This extension requests the following Chrome permissions:
 
-- **activeTab** — to read the content of the Outlook tab you are currently viewing
 - **storage** — to store your settings locally in your browser
-- **Host permission for outlook.cloud.microsoft, outlook.office.com, and outlook.office365.com** — to inject the sidebar UI into Outlook Web
+- **Host permission for outlook.cloud.microsoft, outlook.office.com, and outlook.office365.com** — to show the sidebar in Outlook Web and read the email you have open when you scan it
 - **Host permission for *.supabase.co** — to send analysis requests to the proxy service
 
 ## Data Sharing
