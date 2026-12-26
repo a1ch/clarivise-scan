@@ -1,17 +1,20 @@
 importScripts('proxy-utils.js')
 
 const DEFAULT_PROXY_URL  = 'https://pikplhvawbhndijpkdbq.supabase.co/functions/v1/analyze-email'
-const DEFAULT_EXT_TOKEN  = 'clarivise-ee47a2b9-8f3c-41d9-b6e2-9d0f3a7c5e81'
+const RETIRED_TOKEN_SHA256 = '23628146cab38091f93f4da855533175fed637900ce66916c7923441af524505'
+
+async function sha256Hex(text) {
+  const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text))
+  return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('')
+}
 
 chrome.runtime.onInstalled.addListener(() => {
   console.log('Clarivise Scan installed.')
-  // Set defaults only if the user hasn't configured them yet
-  chrome.storage.local.get(['proxyUrl', 'extensionToken'], (data) => {
-    const updates = {}
-    if (!data.proxyUrl)       updates.proxyUrl       = DEFAULT_PROXY_URL
-    if (!data.extensionToken) updates.extensionToken = DEFAULT_EXT_TOKEN
-    if (Object.keys(updates).length > 0) {
-      chrome.storage.local.set(updates)
+  chrome.storage.local.get(['proxyUrl', 'extensionToken'], async (data) => {
+    if (!data.proxyUrl) chrome.storage.local.set({ proxyUrl: DEFAULT_PROXY_URL })
+    // Versions up to 1.2 saved a shared built-in token. Clear it so each customer uses their own key.
+    if (data.extensionToken && await sha256Hex(data.extensionToken) === RETIRED_TOKEN_SHA256) {
+      chrome.storage.local.remove('extensionToken')
     }
   })
 })
@@ -28,7 +31,7 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
     if (!sender.tab?.id) return false
     chrome.storage.local.get(['proxyUrl', 'extensionToken', 'customPrompt', 'tenantDomain', 'itSecurityEmail'], async (result) => {
       const proxyUrl = (result.proxyUrl || DEFAULT_PROXY_URL).trim()
-      const extToken = (result.extensionToken || DEFAULT_EXT_TOKEN).trim()
+      const extToken = (result.extensionToken || '').trim()
       const customPrompt = result.customPrompt || ''
       const tenantDomain = (result.tenantDomain || '').trim()
 
@@ -101,7 +104,7 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
     if (!sender.tab?.id) return false
     chrome.storage.local.get(['proxyUrl', 'extensionToken'], async (result) => {
       const proxyUrl = (result.proxyUrl || DEFAULT_PROXY_URL).trim()
-      const extToken = (result.extensionToken || DEFAULT_EXT_TOKEN).trim()
+      const extToken = (result.extensionToken || '').trim()
 
       if (!proxyUrl || !extToken) {
         chrome.tabs.sendMessage(sender.tab.id, {

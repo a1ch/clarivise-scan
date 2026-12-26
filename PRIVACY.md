@@ -1,10 +1,10 @@
-# Privacy Policy — Outlook Email Evaluator
+# Privacy Policy — Clarivise Scan
 
 **Last updated: December 26, 2026**
 
 ## Overview
 
-Outlook Email Evaluator is a Chrome extension that analyzes emails in Microsoft Outlook Web for spam and phishing threats using AI. This privacy policy explains what data is collected, how it flows, and how it is protected.
+Clarivise Scan is a Chrome extension that analyzes emails in Microsoft Outlook Web for spam and phishing threats using AI. This privacy policy explains what data is collected, how it flows, and how it is protected.
 
 ## Product key signup portal
 
@@ -108,4 +108,4 @@ This privacy policy may be updated periodically. The date at the top of this doc
 ## Contact
 
 For questions about this privacy policy, please open an issue at:
-https://github.com/a1ch/outlook-email-evaluator
+https://github.com/a1ch/clarivise-scan

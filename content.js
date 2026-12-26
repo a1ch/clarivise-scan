@@ -122,7 +122,7 @@ function getErrorUi(fullMessage) {
     return { label: 'Invalid URL', fix: 'Use exactly: https://YOUR_PROJECT.supabase.co/functions/v1/analyze-email' }
   }
   if (/No extension token set|extension token/i.test(m)) {
-    return { label: 'Setup needed', fix: 'Click the extension icon → Connection → paste your Extension Token (same as Supabase EXTENSION_TOKEN).' }
+    return { label: 'Setup needed', fix: 'Click the extension icon → Connection → paste the Extension Token issued to your company.' }
   }
   if (/wait 5 seconds|Rate limit|429/i.test(m)) {
     return { label: 'Rate limited', fix: 'Wait about 5 seconds, then click Analyze again.' }
@@ -137,7 +137,7 @@ function getErrorUi(fullMessage) {
     return { label: 'License expired', fix: 'Ask your administrator for a new key, then Extension → Connection → Extension Token.' }
   }
   if (/Analysis failed:\s*Proxy error 401|401|Unauthorized|Token rejected/i.test(m)) {
-    return { label: 'Not authorized', fix: 'Open the extension → Connection → fix Extension Token to match Supabase secrets.' }
+    return { label: 'Not authorized', fix: 'Open the extension → Connection → check your Extension Token, or ask your administrator for a new key.' }
   }
   if (/Proxy error|502|503|504/i.test(m)) {
     return { label: 'Server issue', fix: 'The analysis service may be busy. Try again in a moment.' }
